@@ -6,7 +6,8 @@ import static org.hamcrest.Matchers.*;
 import java.io.IOException;
 import org.hamcrest.Matchers;
 import org.testng.annotations.Test;
-import com.api.pojo.UserCredentials;
+
+import com.api.request.model.UserCredentials;
 import com.api.utils.SpecUtil;
 
 public class LoginAPITest {
