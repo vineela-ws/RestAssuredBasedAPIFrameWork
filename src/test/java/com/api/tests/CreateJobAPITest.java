@@ -8,6 +8,7 @@ import com.api.request.model.Customer;
 import com.api.request.model.CustomerAddress;
 import com.api.request.model.CustomerProduct;
 import com.api.request.model.Problems;
+import static com.api.utils.DateTimeUtil.*;
 import com.api.utils.SpecUtil;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.*;
@@ -25,7 +26,7 @@ public class CreateJobAPITest {
 	public void createJobAPITest() throws IOException {
 		Customer customer = new Customer("Vineela", "Amaraneni", "7045663553", "", "vineela@gmail.com", "");
 		CustomerAddress customerAddress = new CustomerAddress("E 404","Vasant Galaxy","Ban nagar","Inorbit","Hyderabad","411039","India","Telangana");
-		CustomerProduct customerProduct = new CustomerProduct( "2025-04-06T18:30:00.000Z","89970332084732","89970332084732","89970332084732","2025-04-06T18:30:00.000Z",1,1);
+		CustomerProduct customerProduct = new CustomerProduct(getTimeWithDaysAgo(10),"99970332084732","99970332084732","99970332084732",getTimeWithDaysAgo(10),1,1);
 		Problems problems = new Problems(1,"Battery Issue");
 		List<Problems> problemList= new ArrayList<Problems>();
 		problemList.add(problems);
