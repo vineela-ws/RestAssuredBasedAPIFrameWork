@@ -1,6 +1,8 @@
 package com.api.tests;
 
 import static org.hamcrest.Matchers.*;
+
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import com.api.constant.Model;
@@ -17,7 +19,7 @@ import com.api.request.model.CustomerAddress;
 import com.api.request.model.CustomerProduct;
 import com.api.request.model.Problems;
 import static com.api.utils.DateTimeUtil.*;
-import com.api.utils.SpecUtil;
+import static com.api.utils.SpecUtil.*;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.*;
 
@@ -28,10 +30,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CreateJobAPITest {
-
-	@Test
-
-	public void createJobAPITest() throws IOException {
+	
+	private CreateJobPayload createJobPayload;
+	
+	@BeforeMethod(description = "Creating createjob api request payload")
+	
+	public void setup() {
 		Customer customer = new Customer("Vineela", "Amaraneni", "7045663553", "", "vineela@gmail.com", "");
 		CustomerAddress customerAddress = new CustomerAddress("E 404","Vasant Galaxy","Ban nagar","Inorbit","Hyderabad","411039","India","Telangana");
 		CustomerProduct customerProduct = new CustomerProduct(getTimeWithDaysAgo(10),"91970332084732","91970332084732","91970332084732",getTimeWithDaysAgo(10),
@@ -40,15 +44,20 @@ public class CreateJobAPITest {
 		List<Problems> problemList= new ArrayList<Problems>();
 		problemList.add(problems);
 		
-		CreateJobPayload createJobPayload = new CreateJobPayload(ServiceLocation.SERVICE_LOCATION_A.getCode(), Platform.FRONT_DESK.getCode(), 
+		createJobPayload = new CreateJobPayload(ServiceLocation.SERVICE_LOCATION_A.getCode(), Platform.FRONT_DESK.getCode(), 
 				Warranty_Status.IN_WARRANTY.getCode(), OEM.GOOGLE.getCode(),customer, customerAddress, customerProduct, problemList);
+		
+	}
 
+	@Test(description= "Verifying If createjob api is able to create Inwaranty job",groups = {"api","regression","smoke"})
+
+	public void createJobAPITest() throws IOException {
 		given()
-		.spec(SpecUtil.requestSpecWithAuth(Role.FD, createJobPayload))
+		.spec(requestSpecWithAuth(Role.FD, createJobPayload))
 		.when()
 		.post("/job/create")
 		.then()
-		.spec(SpecUtil.responseSpec_OK(DEFAULT_PORT))
+		.spec(responseSpec_OK(DEFAULT_PORT))
 		.body(matchesJsonSchemaInClasspath("response-schema/CreateJobAPIResponseSchema.json"))
 		.body("message",equalTo("Job created successfully. "))
 		.body("data.mst_service_location_id", equalTo(1))

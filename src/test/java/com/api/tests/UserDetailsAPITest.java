@@ -5,21 +5,21 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.hamcrest.Matchers.*;
 import java.io.IOException;
 import org.testng.annotations.Test;
-import com.api.utils.SpecUtil;
+import static com.api.utils.SpecUtil.*;
 import static com.api.constant.Role.*;
 
 public class UserDetailsAPITest {
 	
-	@Test
+	@Test(description= "Verifying If the UserDetails api response shown correctly",groups = {"api","regression","smoke"})
 	
 	public void userDetailsAPITest() throws IOException {
 		
 		given()
-	    .spec(SpecUtil.requestSpecWithAuth(FD))
+	    .spec(requestSpecWithAuth(FD))
 		.when()
 		.get("userdetails")
 		.then()
-		.spec(SpecUtil.responseSpec_OK(DEFAULT_PORT))
+		.spec(responseSpec_OK(DEFAULT_PORT))
 		.body("message", equalTo("Success"))
 		.body("data.id", equalTo(4))
 		.and()
