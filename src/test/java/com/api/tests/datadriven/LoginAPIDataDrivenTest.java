@@ -1,4 +1,4 @@
-package com.api.tests;
+package com.api.tests.datadriven;
 
 import static io.restassured.RestAssured.*;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -9,22 +9,21 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import com.api.request.model.UserCredentials;
+import com.dataproviders.api.bean.UserBean;
+
 import static com.api.utils.SpecUtil.*;
 
-public class LoginAPITest {
-	
-	private UserCredentials userCredentials;
-	
-@BeforeMethod(description = "Create the Payload for the Login API")
-public void setup() {
-	userCredentials = new UserCredentials("iamfd","password");
-}
-	
-@Test(description= "Verifying If login api is working for FD user",groups = {"api","regression","smoke"})
+public class LoginAPIDataDrivenTest {
+		
+@Test(description= "Verifying If login api is working for FD user",
+      groups = {"api","regression","datadriven"},
+      dataProviderClass = com.dataproviders.DataProviderUtils.class,
+      dataProvider = "LoginAPIDataProvider"
+	 )
 
-public void loginAPITest() throws IOException{	    
+public void loginAPITest(UserBean userbean) throws IOException{	    
 	given()
-	.spec(requestSpec(userCredentials))
+	.spec(requestSpec(userbean))
 	.when()
 	.post("login")
 	.then().spec(responseSpec_OK(DEFAULT_PORT))
