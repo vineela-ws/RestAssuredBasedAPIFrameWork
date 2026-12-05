@@ -1,0 +1,30 @@
+package com.api.utils;
+
+import java.util.Locale;
+
+import com.github.javafaker.Faker;
+
+public class FakerDemo {
+
+	public static void main(String[] args) {
+		Locale locale = new Locale("en-IND");
+		Faker faker = new Faker(locale);
+		String firstName = faker.name().firstName();
+		String lastName = faker.name().lastName();
+		System.out.println(firstName);
+		System.out.println(lastName);
+		
+		String buildingNumber = faker.address().buildingNumber();
+		System.out.println(buildingNumber);
+
+		System.out.println(faker.address().streetAddress());
+		System.out.println(faker.address().streetName());
+		System.out.println(faker.address().city());
+
+		System.out.println(faker.number().digits(10));
+		System.out.println(faker.numerify("704#######"));
+		System.out.println(faker.numerify("704#######"));
+		System.out.println(faker.numerify("704#######"));
+		System.out.println(faker.numerify("704#######"));
+	}
+}
