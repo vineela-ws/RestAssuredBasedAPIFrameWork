@@ -23,6 +23,8 @@ public class FakerDataGenerator {
 	private final static int MST_OEM_ID = 1;
 	private static final int PRODUCT_ID = 1;
 	private static final int MST_MODEL_ID = 1;
+	private final static int ValidProblemsId[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 19, 20, 22, 24,
+			26, 27, 28, 29 };
 
 	private FakerDataGenerator() {
 
@@ -33,42 +35,47 @@ public class FakerDataGenerator {
 		CustomerAddress customerAddress = generateFakeCustomerAddressData();
 		CustomerProduct customerProduct = generateFakeCustomerProduct();
 		List<Problems> problemsList = generateFakeProblemsList();
-		CreateJobPayload createJobPayload = new CreateJobPayload(MST_SERVICE_LOCATION_ID, MST_PLATFORM_ID, MST_WARRANTY_STATUS_ID, MST_OEM_ID, customer, customerAddress, customerProduct, problemsList);
+		CreateJobPayload createJobPayload = new CreateJobPayload(MST_SERVICE_LOCATION_ID, MST_PLATFORM_ID,
+				MST_WARRANTY_STATUS_ID, MST_OEM_ID, customer, customerAddress, customerProduct, problemsList);
 		return createJobPayload;
 	}
-	
+
 	public static Iterator<CreateJobPayload> generateFakeCreateJobData(int count) {
 		List<CreateJobPayload> payloadList = new ArrayList<CreateJobPayload>();
-		for(int i=1; i<count; i++) {
-		Customer customer = generateFakeCustomerData();
-		CustomerAddress customerAddress = generateFakeCustomerAddressData();
-		CustomerProduct customerProduct = generateFakeCustomerProduct();
-		List<Problems> problemsList = generateFakeProblemsList();
-		CreateJobPayload payload = new CreateJobPayload(MST_SERVICE_LOCATION_ID, MST_PLATFORM_ID, MST_WARRANTY_STATUS_ID, MST_OEM_ID, customer, customerAddress, customerProduct, problemsList);
-		payloadList.add(payload);
+		for (int i = 1; i < count; i++) {
+			Customer customer = generateFakeCustomerData();
+			CustomerAddress customerAddress = generateFakeCustomerAddressData();
+			CustomerProduct customerProduct = generateFakeCustomerProduct();
+			List<Problems> problemsList = generateFakeProblemsList();
+			CreateJobPayload payload = new CreateJobPayload(MST_SERVICE_LOCATION_ID, MST_PLATFORM_ID,
+					MST_WARRANTY_STATUS_ID, MST_OEM_ID, customer, customerAddress, customerProduct, problemsList);
+			payloadList.add(payload);
 		}
 		return payloadList.iterator();
 	}
-	
+
 	private static List<Problems> generateFakeProblemsList() {
+		int count = RANDOM.nextInt(3) + 1;
+		int randomIndex;
+		String fakeRemark;
+		Problems problems;
+		List<Problems> problemList = new ArrayList<Problems>();
 
-	    int problemId = RANDOM.nextInt(27) + 1;
-	    String fakeRemark = faker.lorem().sentence(5);
-
-	    Problems problems = new Problems(problemId, fakeRemark);
-	    System.out.println(problems);
-
-	    List<Problems> problemList = new ArrayList<Problems>();
-	    problemList.add(problems);
-
-	    return problemList;
+		for (int i = 1; i <= count; i++) {
+			randomIndex = RANDOM.nextInt(ValidProblemsId.length);
+			fakeRemark = faker.lorem().sentence(5);
+			problems = new Problems(ValidProblemsId[randomIndex], fakeRemark);
+			problemList.add(problems);
+		}
+		return problemList;
 	}
 
 	private static CustomerProduct generateFakeCustomerProduct() {
 		String dop = DateTimeUtil.getTimeWithDaysAgo(10);
 		String imeiSerialNumber = faker.numerify("###############");
 		String popUrl = faker.internet().url();
-		CustomerProduct customerProduct = new CustomerProduct(dop, imeiSerialNumber, imeiSerialNumber,imeiSerialNumber,popUrl, PRODUCT_ID,MST_MODEL_ID);
+		CustomerProduct customerProduct = new CustomerProduct(dop, imeiSerialNumber, imeiSerialNumber, imeiSerialNumber,
+				popUrl, PRODUCT_ID, MST_MODEL_ID);
 
 		return customerProduct;
 	}
