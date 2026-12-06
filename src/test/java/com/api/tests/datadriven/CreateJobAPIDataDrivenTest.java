@@ -33,7 +33,7 @@ public class CreateJobAPIDataDrivenTest {
 	
 	@Test(description= "Verifying If createjob api is able to create Inwaranty job",groups = {"api","regression","datadriven"},
 			 dataProviderClass = com.dataproviders.DataProviderUtils.class,
-		      dataProvider = "CreateJobAPIDataProvider")
+		      dataProvider = "CreateJobAPIFakerDataProvider")
 
 	public void createJobAPITest(CreateJobPayload createJobPayload) throws IOException {
 		given()
