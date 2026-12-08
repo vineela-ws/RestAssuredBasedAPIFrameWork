@@ -49,7 +49,13 @@ public class DataProviderUtils {
 	
 	@DataProvider(name = "LoginAPIJsonDataProvider", parallel = true)
 	public static Iterator<UserCredentials> LoginAPIJsonDataProvider() {
-		return JSONReaderUtil.loadJSON("testData/demo.json", UserCredentials[].class);
+		return JSONReaderUtil.loadJSON("testData/loginAPITestData.json", UserCredentials[].class);
+	}
+	
+
+	@DataProvider(name = "CreateJobAPIJsonDataProvider", parallel = true)
+	public static Iterator<CreateJobPayload> CreateJobAPIJsonDataProvider() {
+		return JSONReaderUtil.loadJSON("testData/CreateJobAPIData.json", CreateJobPayload[].class);
 	}
 
 }

@@ -1,0 +1,157 @@
+[
+  {
+    "mst_service_location_id": 0,
+    "mst_platform_id": 2,
+    "mst_warrenty_status_id": 1,
+    "mst_oem_id": 1,
+    "customer": {
+      "first_name": "Vineela",
+      "last_name": "Amaraneni",
+      "mobile_number": "6281470562",
+      "mobile_number_alt": "",
+      "email_id": "amaraneni@gmail.com",
+      "email_id_alt": "amaraneni@gmail.com"
+    },
+    "customer_address": {
+      "flat_number": "2-2",
+      "apartment_name": "Lakshmi Nilyam",
+      "street_name": "Indirareddy colony",
+      "landmark": "Miyapur",
+      "area": "Hyd",
+      "pincode": "500049",
+      "country": "India",
+      "state": "Andhra Pradesh"
+    },
+    "customer_product": {
+      "dop": "2026-10-13T18:30:00.000Z",
+      "serial_number": "98765432108987",
+      "imei1": "17611082032407",
+      "imei2": "17611082032408",
+      "popurl": "2026-10-13T18:30:00.000Z",
+      "product_id": 1,
+      "mst_model_id": 1
+    },
+    "problems": [
+      {
+        "id": 1,
+        "remark": "Phone is not working"
+      }
+    ]
+  },
+  {
+    "mst_service_location_id": 0,
+    "mst_platform_id": 2,
+    "mst_warrenty_status_id": 1,
+    "mst_oem_id": 1,
+    "customer": {
+      "first_name": "Vineela",
+      "last_name": "Amaraneni",
+      "mobile_number": "6281470562",
+      "mobile_number_alt": "",
+      "email_id": "amaraneni@gmail.com",
+      "email_id_alt": "amaraneni@gmail.com"
+    },
+    "customer_address": {
+      "flat_number": "2-2",
+      "apartment_name": "Lakshmi Nilyam",
+      "street_name": "Indirareddy colony",
+      "landmark": "Miyapur",
+      "area": "Hyd",
+      "pincode": "500049",
+      "country": "India",
+      "state": "Andhra Pradesh"
+    },
+    "customer_product": {
+      "dop": "2026-10-13T18:30:00.000Z",
+      "serial_number": "98765432108988",
+      "imei1": "17611082032409",
+      "imei2": "17611082032410",
+      "popurl": "2026-10-13T18:30:00.000Z",
+      "product_id": 1,
+      "mst_model_id": 1
+    },
+    "problems": [
+      {
+        "id": 1,
+        "remark": "Phone is not working"
+      }
+    ]
+  },
+  {
+    "mst_service_location_id": 0,
+    "mst_platform_id": 2,
+    "mst_warrenty_status_id": 1,
+    "mst_oem_id": 1,
+    "customer": {
+      "first_name": "Vineela",
+      "last_name": "Amaraneni",
+      "mobile_number": "6281470562",
+      "mobile_number_alt": "",
+      "email_id": "amaraneni@gmail.com",
+      "email_id_alt": "amaraneni@gmail.com"
+    },
+    "customer_address": {
+      "flat_number": "2-2",
+      "apartment_name": "Lakshmi Nilyam",
+      "street_name": "Indirareddy colony",
+      "landmark": "Miyapur",
+      "area": "Hyd",
+      "pincode": "500049",
+      "country": "India",
+      "state": "Andhra Pradesh"
+    },
+    "customer_product": {
+      "dop": "2026-10-13T18:30:00.000Z",
+      "serial_number": "98765432108989",
+      "imei1": "17611082032411",
+      "imei2": "17611082032412",
+      "popurl": "2026-10-13T18:30:00.000Z",
+      "product_id": 1,
+      "mst_model_id": 1
+    },
+    "problems": [
+      {
+        "id": 1,
+        "remark": "Phone is not working"
+      }
+    ]
+  }
+]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
