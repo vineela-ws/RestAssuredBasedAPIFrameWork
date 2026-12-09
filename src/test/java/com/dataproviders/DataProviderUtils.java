@@ -9,6 +9,7 @@ import org.testng.annotations.DataProvider;
 import com.api.request.model.CreateJobPayload;
 import com.api.request.model.UserCredentials;
 import com.api.utils.CreateJobBeanMapper;
+import com.api.utils.ExcelReaderUtil;
 import com.api.utils.FakerDataGenerator;
 import com.api.utils.JSONReaderUtil;
 import com.dataproviders.api.bean.CreateJobBean;
@@ -52,10 +53,14 @@ public class DataProviderUtils {
 		return JSONReaderUtil.loadJSON("testData/loginAPITestData.json", UserCredentials[].class);
 	}
 	
-
 	@DataProvider(name = "CreateJobAPIJsonDataProvider", parallel = true)
 	public static Iterator<CreateJobPayload> CreateJobAPIJsonDataProvider() {
 		return JSONReaderUtil.loadJSON("testData/CreateJobAPIData.json", CreateJobPayload[].class);
+	}
+	
+	@DataProvider(name = "loginAPIExcelDataProvider", parallel = true)
+	public static Iterator<UserCredentials> LoginAPIExcelDataProvider() {
+	    return ExcelReaderUtil.loadTestData();
 	}
 
 }
