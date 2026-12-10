@@ -59,8 +59,8 @@ public class DataProviderUtils {
 	}
 	
 	@DataProvider(name = "loginAPIExcelDataProvider", parallel = true)
-	public static Iterator<UserCredentials> LoginAPIExcelDataProvider() {
-	    return ExcelReaderUtil.loadTestData();
+	public static Iterator<UserBean> LoginAPIExcelDataProvider() {
+	    return ExcelReaderUtil.loadTestData("LoginTestData", UserBean.class);
 	}
 
 }

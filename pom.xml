@@ -80,5 +80,11 @@
 			<version>6.0.0</version>
 		</dependency>
 
+		<dependency>
+			<groupId>com.github.ozlerhakan</groupId>
+			<artifactId>poiji</artifactId>
+			<version>4.9.0</version>
+		</dependency>
+
 	</dependencies>
 </project>
