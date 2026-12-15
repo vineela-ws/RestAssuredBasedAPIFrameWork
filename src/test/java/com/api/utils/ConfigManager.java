@@ -1,9 +1,7 @@
 package com.api.utils;
 
-import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Properties;
-import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 
@@ -25,9 +23,9 @@ public class ConfigManager {
 		System.out.println("Running Test in Env"+env);
 
 		switch (env) {
-		    case "dev" -> path = "config/config.dev.properties";
-		    case "qa"  -> path = "config/config.dev.properties";
-		    case "uat"  -> path = "config/config.dev.properties";
+		    case "dev"      -> path = "config/config.dev.properties";
+		    case "qa"       -> path = "config/config.dev.properties";
+		    case "uat"      -> path = "config/config.dev.properties";
 		    case "default"  -> path = "config/config.dev.properties";
 		    
 		}
@@ -49,7 +47,7 @@ public class ConfigManager {
 
 	}
 
-	public static String getProperty(String key) throws IOException {
+	public static String getProperty(String key) {
 		return prop.getProperty(key);
 	}
 

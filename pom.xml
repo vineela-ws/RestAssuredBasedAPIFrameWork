@@ -85,6 +85,18 @@
 			<artifactId>poiji</artifactId>
 			<version>4.9.0</version>
 		</dependency>
+		<!-- Source:
+		https://mvnrepository.com/artifact/mysql/mysql-connector-java -->
+		<dependency>
+			<groupId>mysql</groupId>
+			<artifactId>mysql-connector-java</artifactId>
+			<version>8.0.33</version>
+		</dependency>
 
+		<dependency>
+			<groupId>com.zaxxer</groupId>
+			<artifactId>HikariCP</artifactId>
+			<version>7.1.0</version>
+		</dependency>
 	</dependencies>
 </project>
