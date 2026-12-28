@@ -1,0 +1,26 @@
+package com.database.dao;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.api.request.model.CreateJobPayload;
+import com.api.utils.CreateJobBeanMapper;
+import com.dataproviders.api.bean.CreateJobBean;
+
+public class DaoDemoRunner {
+
+	public static void main(String[] args) {
+		List<CreateJobBean> beanList =  CreateJobPayloadDataDao.getCreateJobPayLoadData();
+	    
+	    List<CreateJobPayload> payLoadList = new ArrayList<CreateJobPayload>();
+	    for(CreateJobBean createJobBean :beanList) {
+	    	CreateJobPayload payLoad = CreateJobBeanMapper.mapper(createJobBean);
+	    	payLoadList.add(payLoad);
+	    }
+	    System.out.println("------------------------------------------------");
+	    for(CreateJobPayload payLoad:payLoadList) {
+	    	System.out.println(payLoad);
+	    }
+	}
+
+}

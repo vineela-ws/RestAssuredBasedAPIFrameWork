@@ -12,6 +12,7 @@ import com.api.utils.CreateJobBeanMapper;
 import com.api.utils.ExcelReaderUtil;
 import com.api.utils.FakerDataGenerator;
 import com.api.utils.JSONReaderUtil;
+import com.database.dao.CreateJobPayloadDataDao;
 import com.dataproviders.api.bean.CreateJobBean;
 import com.dataproviders.api.bean.UserBean;
 import csvReaderUtil.CSVReaderUtil;
@@ -61,6 +62,19 @@ public class DataProviderUtils {
 	@DataProvider(name = "loginAPIExcelDataProvider", parallel = true)
 	public static Iterator<UserBean> LoginAPIExcelDataProvider() {
 	    return ExcelReaderUtil.loadTestData("LoginTestData", UserBean.class);
+	}
+	
+	@DataProvider(name = "CreateJobAPIDBDataProvider", parallel = true)
+	public static Iterator<CreateJobPayload> CreateJobAPIDBDataProvider() {
+	    List<CreateJobBean> beanList = CreateJobPayloadDataDao.getCreateJobPayLoadData();
+	    List<CreateJobPayload> payloadList = new ArrayList<CreateJobPayload>();
+
+	    for (CreateJobBean createJobBean : beanList) {
+	        CreateJobPayload payload = CreateJobBeanMapper.mapper(createJobBean);
+	        payloadList.add(payload);
+	    }
+
+	    return payloadList.iterator();
 	}
 
 }
